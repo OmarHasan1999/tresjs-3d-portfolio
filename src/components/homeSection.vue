@@ -2,7 +2,7 @@
   <div class="homeSection" id="home">
     <div class="homeContent">
       <div class="img">
-        <img src="/profile-image.webp" alt="Omar Hasan profile photo" fetchpriority="high">
+        <img src="/profile-image-v2.webp" alt="Omar Hasan profile photo" fetchpriority="high">
       </div>
 
       <div class="homeDescription">
