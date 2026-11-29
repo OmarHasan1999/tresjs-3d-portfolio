@@ -15,7 +15,7 @@
 
 ---
 
-## - Performance & Optimization
+##- Performance & Optimization
 
 * **Lazy-Loaded 3D Scene:** Imported the 3D scene using Vue's `defineAsyncComponent` to reduce initial load time.
 * **Create Loading Screen:** Added an initial loading screen to defer scene, components, and 3D model rendering until assets are ready.
