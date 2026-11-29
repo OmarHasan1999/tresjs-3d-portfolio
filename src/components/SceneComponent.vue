@@ -79,29 +79,31 @@
 
   </TresCanvas>
 
+  </div>
+
+  // HTML elements for controls and social buttons
   <div class="controls">
-  <button class="forward-button control-btn" @click="toggleMove('forward')" aria-label="Move forward">
+    <button class="forward-button control-btn" @click="toggleMove('forward')" aria-label="Move forward">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 12h14M13 5l7 7-7 7"/>
     </svg>
-  </button>
+    </button>
 
-  <button class="backward-button control-btn" @click="toggleMove('backward')" aria-label="Move backward">
+    <button class="backward-button control-btn" @click="toggleMove('backward')" aria-label="Move backward">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M19 12H5M11 19l-7-7 7-7"/>
     </svg>
-  </button>
+    </button>
 
-  <button class="camera control-btn" @click="toggleCamera" aria-label="Toggle camera">
+    <button class="camera control-btn" @click="toggleCamera" aria-label="Toggle camera">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
       <circle cx="12" cy="13" r="4"/>
     </svg>
-  </button>
-</div>
+    </button>
+    </div>
 
-</div>
-  <div class="social-buttons" aria-hidden="false">
+    <div class="social-buttons" aria-hidden="false">
     <a href="https://wa.me/+905318360156" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="WhatsApp">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
         <path d="M20.52 3.48A11.88 11.88 0 0 0 12 .5 11.78 11.78 0 0 0 .5 12c0 2.09.54 4.04 1.56 5.8L.5 23.5l5.86-1.53A11.78 11.78 0 0 0 12 23.5 11.88 11.88 0 0 0 20.52 3.48zM12 21.5a9.5 9.5 0 0 1-5.17-1.4l-.37-.22-3.48.9.93-3.39-.24-.38A9.5 9.5 0 1 1 12 21.5z"/>
@@ -119,11 +121,11 @@
         <path d="M12 2C6.48 2 2 5.92 2 10.2c0 2.38 1.31 4.52 3.43 5.85v3.44l3.21-1.77c.94.26 1.92.4 2.96.4 5.52 0 10-3.92 10-8.2S17.52 2 12 2zm1.5 7.5L9 9l-1 3 3.5-1.5L15 15l1-3-3.5 1.5z"/>
       </svg>
     </a>
-  </div>
+    </div>
 
-  <div class="progress-bar">
+    <div class="progress-bar">
     <div class="progress" :style="{ width: Math.min(Math.max((modelPosition.x - (-35)) / (55 - (-35)) * 100, 0), 100) + '%' }"></div>
-  </div>
+    </div>
 
 </template>
 
@@ -372,9 +374,9 @@ body,
 }
 
 .controls {
-  position: absolute;
+  position: fixed;
   display: flex;
-  top: 520px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
   left: 40px;
   z-index: 999;
   gap: 10px;
@@ -394,13 +396,14 @@ body,
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(8px);
 }
 
 
 .social-buttons {
-  position: absolute;
+  position: fixed;
   right: 40px;
-  top: 520px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
   display: flex;
   gap: 12px;
   z-index: 999;
@@ -428,7 +431,7 @@ body,
 .social-btn:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
 
 .progress-bar{
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
@@ -442,18 +445,19 @@ body,
   transition: width 1.1s ease;
 }
 
-@media (max-width:768px) {
+@media (max-width:1024px) {
   .controls {
-    top: 520px;
-    left: 19px;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    left: 20px;
   }
   .control-btn{
     width: 42px;
     height: 42px;
   }
   .social-buttons {
-    top: 50px;
+    top: calc(20px + env(safe-area-inset-top));
     left: 20px;
+    bottom: auto;
   }
   .social-btn{
     width: 38px;
