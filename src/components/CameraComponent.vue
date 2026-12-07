@@ -15,13 +15,12 @@ const { modelPosition, cameraRotateY } = useModelPosition()
 const { onBeforeRender } = useLoop()
 const baseDistance = 6
 const currentDistance = ref(baseDistance)
-// const cameraOffsetX = ref(1.7)
-
 let lastX = 0
 
+// Update camera position and distance based on model movement
 onBeforeRender(() => {
   if (cameraRef.value) {
-    // Determine if the model is moving by checking the change in its x position
+    // Check if the model is moving by comparing its current position with the last recorded position
     const moving = Math.abs(modelPosition.x - lastX) > 0.01
     lastX = modelPosition.x
 
@@ -42,24 +41,22 @@ onBeforeRender(() => {
       0.07
     )
 
-    // cameraRef.value.lookAt(modelPosition.x, modelPosition.y + 1, modelPosition.z)
     cameraRef.value.lookAt(modelPosition.x, modelPosition.y + 1, modelPosition.z)
   }
 })
 
 
 const fov = ref(45) // Default FOV value
+// Function to set the camera's FOV and distance based on window width
 const setCamera = () => {
   const width = window.innerWidth
   if (width < 768) {
     fov.value = 70
     currentDistance.value = 12
-    // cameraOffsetX.value = 1.3
   }
   else {
     fov.value = 45
     currentDistance.value = 6
-    // cameraOffsetX.value = 1.7
   }
 }
 

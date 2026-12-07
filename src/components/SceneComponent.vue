@@ -1,5 +1,6 @@
 <template>
 
+<!-- Scene elements -->
   <div class="scene" v-show="!isLoading">
 
   <TresCanvas v-if="loadingScene" v-bind="gl" class="three-canvas" shadows>
@@ -50,6 +51,7 @@
           <TresMeshStandardMaterial color="#ffffff" :roughness="0.5" />
         </TresMesh>
 
+        <!-- HTML elements for sections -->
         <Html  v-for="(section,i) in sections" :key="i"
         center transform 
         :position="section.position"
@@ -59,6 +61,7 @@
             <component :is="section.component"/>
         </Html>
         
+    <!-- Lighting -->
     <TresAmbientLight :intensity="0.6" />
     <TresDirectionalLight
         :position="[modelPosition.x + 6, 12, modelPosition.z + 8]"
@@ -84,9 +87,6 @@
    <!-- HTML elements for controls and social buttons -->
   <div class="controls" v-show="!isLoading">
     <button class="forward-button control-btn" @click="toggleMove('forward')" aria-label="Move forward">
-    <!-- <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 12h14M13 5l7 7-7 7"/>
-    </svg> -->
       <svg v-if="isMoving && direction === 'forward'" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="6" y="4" width="4" height="16" rx="1"/>
         <rect x="14" y="4" width="4" height="16" rx="1"/>
@@ -97,9 +97,6 @@
     </button>
 
     <button class="backward-button control-btn" @click="toggleMove('backward')" aria-label="Move backward">
-    <!-- <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19 12H5M11 19l-7-7 7-7"/>
-    </svg> -->
       <svg v-if="isMoving && direction === 'backward'" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="6" y="4" width="4" height="16" rx="1"/>
         <rect x="14" y="4" width="4" height="16" rx="1"/>
