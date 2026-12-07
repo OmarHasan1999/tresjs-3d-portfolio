@@ -4,7 +4,7 @@
 
 ## 🌐 [Live Demo](https://omar-hasan-3d.web.app)
 
-## 🧊 3D Scene Elements
+## 3D Scene Elements
 
 * **Scene & Camera:** Configured `<TresCanvas>` with interactive camera angle controls.
 * **3D Meshes:** Built the ground path, directional markers, and `Text3D` section titles.
@@ -13,7 +13,7 @@
 
 --- 
 
-## 🛠️ Tech Stack
+ ## Tech Stack
 
 - **Framework:** Vue 3 (Composition API) + Vite
 - **3D Engine:** Three.js & TresJS (`@tresjs/core`)
@@ -22,14 +22,14 @@
 
 ---
 
-- ## Performance & Optimization
+## Performance & Optimization
 
 * **Lazy-Loaded 3D Scene:** Imported the 3D scene using Vue's `defineAsyncComponent` to reduce initial load time.
 * **Create Loading Screen:** Added an initial loading screen to defer scene, components, and 3D model rendering until assets are ready.
 
 ---
 
-## 🚀 Project Setup
+## Project Setup
 
 ```sh
 npm install
@@ -49,7 +49,7 @@ npm run build
 
 ---
 
-## 🐳 Run with Docker
+## Run with Docker
 
 ### 1️⃣ Build and start the containers
 
