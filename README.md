@@ -4,7 +4,14 @@
 
 ## 🌐 [Live Demo](https://omar-hasan-3d.web.app)
 
----
+## 🧊 3D Scene Elements
+
+* **Scene & Camera:** Configured `<TresCanvas>` with interactive camera angle controls.
+* **3D Meshes:** Built the ground path, directional markers, and `Text3D` section titles.
+* **3D Model:** Loaded an animated character model synced with movement controls.
+* **Lighting & Shadows:** Added ambient and directional lighting with real-time shadows and bloom effects.
+
+--- 
 
 ## 🛠️ Tech Stack
 
